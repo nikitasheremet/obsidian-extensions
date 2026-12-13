@@ -59,9 +59,20 @@ when a merge needs it.
   list and needs device names), and a shared record file in the repo (wrong with
   more than one device).
 
+### 4. Only `.md` and `.txt` are merged line by line
+
+- **Text files** (`.md`, `.txt`) get a three-way merge against the base.
+- **Every other file** (images, PDFs, attachments, `.canvas`) is compared as a
+  whole. If only one side changed it, that side wins. If both sides changed it,
+  it's a conflict: the vault's copy is kept and the file is reported.
+- `.canvas` is handled as a whole file because a line-by-line merge can produce
+  a broken file that Obsidian can't open.
+- Files over 100 MB (GitHub's API limit) are skipped and reported.
+- The list of merged file types is fixed in v1. A setting to change it could
+  come later.
+
 ## Open questions
 
-- Which files count as text (and can be merged), and how binary files are handled
 - What Push does when the repo has moved on since the last Pull
 - Which branch to sync, and whether it's always the default branch
 - How conflicts are reported
