@@ -71,9 +71,19 @@ when a merge needs it.
 - The list of merged file types is fixed in v1. A setting to change it could
   come later.
 
+### 5. Push refuses if GitHub has moved on
+
+If the repo's branch has moved past this device's sync point, Push stops with
+"GitHub has newer changes. Pull first, then Push." Push only uploads and Pull
+only downloads and merges.
+
+- Push uploads all changed files as **one commit**.
+- The branch only moves forward from the commit Push started on. If someone
+  pushes in between, Push fails cleanly and never overwrites their work.
+- A combined Sync button (Pull, then Push) could come later.
+
 ## Open questions
 
-- What Push does when the repo has moved on since the last Pull
 - Which branch to sync, and whether it's always the default branch
 - How conflicts are reported
 - How deletes and renames are handled
