@@ -106,8 +106,22 @@ history.
   rejected for now: a warning on Push when a conflicted file looks unmerged.
 - The conflict copy's name is assumed to be `<name> (conflict from GitHub).<ext>`.
 
+### 7. Deletes sync, and an edit beats a delete
+
+| Vault | GitHub | Outcome |
+|---|---|---|
+| deleted | unchanged | Push deletes it on GitHub. Pull leaves it deleted. |
+| unchanged | deleted | Pull deletes it from the vault. |
+| deleted | edited | Pull restores GitHub's version into the vault and reports it. |
+| edited | deleted | Pull keeps the vault's version and reports it. The next Push puts it back on GitHub. |
+
+- A rename is a delete plus an add. If one side renames a file while the other
+  edits it, both files end up in the vault and the user tidies up by hand.
+  Proper rename detection could come later.
+- Push never meets the mixed cases, because it refuses whenever GitHub has
+  moved on (decision 5).
+
 ## Open questions
 
 - Which branch to sync, and whether it's always the default branch
 - How the user is told the results of a Pull or Push (notice, summary note, log)
-- How deletes and renames are handled
