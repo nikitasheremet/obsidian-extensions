@@ -157,7 +157,7 @@ expired token shows an error right there in the settings.
 ### 11. Pull and Push are started by hand: ribbon icons and commands
 
 - Pull and Push each get a ribbon icon and a command-palette command
-  ("GitHub Sync: Pull", "GitHub Sync: Push"). The commands can have hotkeys.
+  ("GitHub Vault Sync: Pull", "GitHub Vault Sync: Push"; Obsidian adds the plugin-name prefix itself). The commands can have hotkeys.
 - Nothing runs automatically.
 - While one is running, both are disabled.
 - Push's commit message is `Vault update: <n> files (<device>, <YYYY-MM-DD HH:mm>)`.
