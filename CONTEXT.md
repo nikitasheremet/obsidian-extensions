@@ -132,6 +132,17 @@ there's no setting to change it in v1.
   to that branch. That's handled like a lost sync record (decision 3).
 - A setting to sync another branch could come later.
 
+### 9. Results appear as a notice, a report note and a status bar item
+
+- **Notice:** after each Pull or Push, a short pop-up such as "Pulled: 12
+  updated, 1 deleted, 2 conflicts. See sync report." that disappears on its own.
+- **Report note:** `GitHub sync report.md`, overwritten after every Pull or Push.
+  It lists affected files as clickable links, grouped into updated, deleted,
+  conflicts (each with a link to its conflict copy), kept because edited on the
+  other side, and skipped (too large or failed). The report is never uploaded.
+- **Status bar (desktop only):** shows the last sync time and the number of open
+  conflicts, as in "⚠ 2 conflicts".
+
 ## Open questions
 
-- How the user is told the results of a Pull or Push (notice, summary note, log)
+- How the user picks the repo
