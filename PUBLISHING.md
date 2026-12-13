@@ -25,8 +25,17 @@
   prefix), matching `manifest.json`.
 - The release attaches `main.js`, `manifest.json` and, if it exists,
   `styles.css` as separate files.
-- A GitHub Actions workflow can build the plugin and create the release when a
-  tag is pushed.
+- `.github/workflows/release.yml` does this: it runs when a tag is pushed,
+  runs the tests, builds, checks the tag matches `manifest.json`, and creates a
+  **draft** release with `main.js` and `manifest.json`. You then publish the
+  draft on GitHub.
+- To cut a release:
+  1. `npm version patch` (or `minor`/`major`). This updates `package.json`,
+     `manifest.json` and `versions.json`, commits, and creates the tag.
+  2. `git push && git push --tags`
+  3. On GitHub, open the draft release, check it, and click Publish.
+- The repo's Actions settings must allow workflows to create releases
+  ("Read and write permissions" for `GITHUB_TOKEN`).
 
 ## First submission (once only)
 
@@ -44,9 +53,8 @@
   network requests to `api.github.com`, and say why.
 - Collect no telemetry or analytics, show no ads, and don't obfuscate the code.
   The plugin mustn't update itself.
-- Explain that the token is stored in the plugin's data on the device, in plain
-  text. Newer Obsidian versions may offer secure secret storage, so check before
-  building settings.
+- The token is kept in Obsidian's secret storage (`app.secretStorage`), which
+  is why `minAppVersion` is 1.11.4.
 
 ## Code guidelines reviewers check
 

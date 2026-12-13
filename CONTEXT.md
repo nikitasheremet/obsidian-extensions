@@ -26,6 +26,11 @@ remapped or prefixed.
 
 - `.obsidian/` (settings, themes, plugins) is **not** synced. *(This is the
   recommended default, assumed because it wasn't answered. Revisit if needed.)*
+- More broadly, **no hidden file or folder** (any path segment starting with
+  `.`) is synced, nor is the vault's config folder if it was renamed. Obsidian's
+  vault API doesn't show hidden files, so syncing them would make the plugin
+  think they had been deleted. Hidden files already in the repo (such as
+  `.gitignore` or `.github/`) are left untouched by Push.
 - The user can list more paths to ignore in the settings.
 
 ### 2. Sign-in is a pasted personal access token
@@ -34,8 +39,11 @@ The user creates a fine-grained personal access token on GitHub, limited to the
 one repo with read/write access to its contents, and pastes it into the plugin's
 settings.
 
-- It's stored in the plugin's data on the device, which is plain text. The
-  settings screen warns about this.
+- It's stored in Obsidian's secret storage (`app.secretStorage`, Obsidian
+  1.11.4+), not in the plugin's plain-text data file. The settings only keep the
+  secret's ID. *(Changed during the build: the original plan was plain-text
+  plugin data with a warning. This API turned out to exist and is the better
+  choice.)*
 - There's no server or OAuth app, so it works the same way on mobile (v2).
 - A "Sign in with GitHub" button (device flow) could come later.
 
@@ -190,8 +198,19 @@ expired token shows an error right there in the settings.
   of each vault file and compare it with the content ID in the sync point's tree.
 - Use a small, well-tested three-way merge library (for example `node-diff3`)
   for `.md`/`.txt`. Normalize line endings before comparing.
-- Never synced: `.obsidian/`, `.trash/`, `GitHub sync report.md`,
-  `* (conflict from GitHub).*`, and any paths the user lists to ignore.
+- Never synced: hidden paths (`.obsidian/`, `.trash/`, `.git/`, ...), the
+  config folder, `GitHub sync report.md`, `* (conflict from GitHub).*`, and any
+  paths the user lists to ignore.
+- Deletes during Pull go through `fileManager.trashFile`, so they follow the
+  user's "Deleted files" setting and can be recovered.
+- In an empty repo, the first file is uploaded through the Contents API (the Git
+  Data API only works once a repo has a commit), and the rest go on top of it.
+  So the very first Push makes two commits.
+- If the sync point is no longer in the branch's history (history rewritten or
+  default branch changed), Pull treats it as a lost sync record.
+- Code layout: `src/core/` holds the sync rules and has no Obsidian imports, so
+  it's tested against a fake GitHub (`tests/fakes.ts`). `src/main.ts`,
+  `src/settings.ts` and `src/obsidianIO.ts` are the Obsidian glue.
 
 ## Open questions
 

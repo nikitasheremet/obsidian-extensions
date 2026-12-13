@@ -1,0 +1,9 @@
+{
+	"id": "github-vault-sync",
+	"name": "GitHub Vault Sync",
+	"version": "0.1.0",
+	"minAppVersion": "1.11.4",
+	"description": "Pull and push your vault to a GitHub repository, merging text changes and flagging conflicts for you to resolve.",
+	"author": "Nikita Sheremet",
+	"isDesktopOnly": true
+}
