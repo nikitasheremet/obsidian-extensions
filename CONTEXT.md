@@ -82,8 +82,32 @@ only downloads and merges.
   pushes in between, Push fails cleanly and never overwrites their work.
 - A combined Sync button (Pull, then Push) could come later.
 
+### 6. A conflict leaves a conflict copy beside the note, and Push is blocked
+
+When Pull finds a conflict in `note.md`:
+
+- `note.md` is left exactly as it is in the vault.
+- GitHub's version is saved beside it as `note (conflict from GitHub).md`.
+- The sync point still moves forward to GitHub's latest commit.
+
+While any **conflict copy** exists in the vault, Push refuses and lists them.
+Conflict copies are never uploaded.
+
+**Resolving:** the user merges by hand, however they like, then deletes the
+conflict copy. Deleting the copy *is* the resolution, and the plugin doesn't
+check how it was done. If the copy is deleted without merging, the next Push
+uploads the vault's version, and GitHub's version is still in the repo's commit
+history.
+
+- This works the same for binary files and for text.
+- Considered and rejected: conflict markers written into the note (they edit
+  the note and don't work for binary files), and a hidden conflict list with a
+  "Mark resolved" command (extra state and nothing visible in the vault). Also
+  rejected for now: a warning on Push when a conflicted file looks unmerged.
+- The conflict copy's name is assumed to be `<name> (conflict from GitHub).<ext>`.
+
 ## Open questions
 
 - Which branch to sync, and whether it's always the default branch
-- How conflicts are reported
+- How the user is told the results of a Pull or Push (notice, summary note, log)
 - How deletes and renames are handled
