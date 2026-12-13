@@ -121,7 +121,17 @@ history.
 - Push never meets the mixed cases, because it refuses whenever GitHub has
   moved on (decision 5).
 
+### 8. Only the repo's default branch is synced
+
+The plugin syncs with whatever branch GitHub marks as the repo's default, and
+there's no setting to change it in v1.
+
+- In an empty repo with no commits yet, the first Push creates the initial
+  commit on the default branch (`main`).
+- If the default branch is changed on GitHub, the sync point no longer belongs
+  to that branch. That's handled like a lost sync record (decision 3).
+- A setting to sync another branch could come later.
+
 ## Open questions
 
-- Which branch to sync, and whether it's always the default branch
 - How the user is told the results of a Pull or Push (notice, summary note, log)
