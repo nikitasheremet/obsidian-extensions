@@ -143,6 +143,17 @@ there's no setting to change it in v1.
 - **Status bar (desktop only):** shows the last sync time and the number of open
   conflicts, as in "⚠ 2 conflicts".
 
+### 10. The repo is picked from a dropdown of repos the token can reach
+
+After the token is pasted, the settings screen asks GitHub which repos it can
+access and lists them in a dropdown. If there's only one (the normal case for a
+fine-grained token limited to one repo), it's picked automatically. A bad or
+expired token shows an error right there in the settings.
+
+- Changing the repo clears the sync point (decision 3).
+- Creating a new repo from the plugin could come later. It needs broader token
+  permissions.
+
 ## Open questions
 
-- How the user picks the repo
+- How Pull and Push are started, and what commit message Push uses
