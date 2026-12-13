@@ -161,9 +161,19 @@ expired token shows an error right there in the settings.
 - Nothing runs automatically.
 - While one is running, both are disabled.
 - Push's commit message is `Vault update: <n> files (<device>, <YYYY-MM-DD HH:mm>)`.
-  On desktop the device name defaults to the computer's name, and a setting can
-  override it. Mobile has no such name, so in v2 the setting is used or the name
-  is left out.
+  The device name comes from a setting (default "This device"), not from the
+  computer's name: reading the computer's name needs Node, which would make the
+  plugin desktop-only (see decision 12).
+
+### 12. Name and ID: "GitHub Vault Sync", `github-vault-sync`
+
+- The manifest `id` is `github-vault-sync`, and it can never change once
+  published. Before submitting, check that the id and name aren't already in
+  `obsidianmd/obsidian-releases/community-plugins.json`.
+- v1 uses no Node or Electron APIs. It ships with `isDesktopOnly: true` only
+  because it hasn't been tested on mobile. v2 means testing on a phone and
+  switching that flag to `false`.
+- Publishing steps are in `PUBLISHING.md`.
 
 ## Implementation notes (not user decisions)
 
