@@ -154,6 +154,35 @@ expired token shows an error right there in the settings.
 - Creating a new repo from the plugin could come later. It needs broader token
   permissions.
 
+### 11. Pull and Push are started by hand: ribbon icons and commands
+
+- Pull and Push each get a ribbon icon and a command-palette command
+  ("GitHub Sync: Pull", "GitHub Sync: Push"). The commands can have hotkeys.
+- Nothing runs automatically.
+- While one is running, both are disabled.
+- Push's commit message is `Vault update: <n> files (<device>, <YYYY-MM-DD HH:mm>)`.
+  On desktop the device name defaults to the computer's name, and a setting can
+  override it. Mobile has no such name, so in v2 the setting is used or the name
+  is left out.
+
+## Implementation notes (not user decisions)
+
+- Use only GitHub's REST API through Obsidian's `requestUrl`. Don't use the git
+  command or Node's `fs`/`child_process`, so v2 can run on mobile without a
+  rewrite.
+- Read through the Git Data API: get the branch's commit, then its tree
+  (recursive) for all paths and content IDs, then blobs only for the files a
+  merge needs.
+- Write through the Git Data API: create blobs, build a tree on top of the sync
+  point's tree, create a commit, then update the branch with `force: false`.
+  That's one commit, and it fails cleanly if the branch moved.
+- To detect local changes, compute the git blob SHA-1 (`"blob <len>\0" + bytes`)
+  of each vault file and compare it with the content ID in the sync point's tree.
+- Use a small, well-tested three-way merge library (for example `node-diff3`)
+  for `.md`/`.txt`. Normalize line endings before comparing.
+- Never synced: `.obsidian/`, `.trash/`, `GitHub sync report.md`,
+  `* (conflict from GitHub).*`, and any paths the user lists to ignore.
+
 ## Open questions
 
-- How Pull and Push are started, and what commit message Push uses
+- None right now.
