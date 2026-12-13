@@ -39,9 +39,28 @@ settings.
 - There's no server or OAuth app, so it works the same way on mobile (v2).
 - A "Sign in with GitHub" button (device flow) could come later.
 
+### 3. The base is one commit ID, stored only on the device
+
+Each device stores the ID of the last commit it synced to (its **sync point**)
+in its own plugin data. Every file's base is rebuilt from that commit on GitHub
+when a merge needs it.
+
+- The base belongs to each device, not to the repo: two devices can have
+  different sync points. That's why nothing is stored in the repo.
+- To spot local edits, the plugin computes GitHub's content ID for each file
+  on disk and compares it with the one in the sync point's commit. It keeps no
+  copies of files.
+- **No sync point and an empty vault** (new device): Pull just downloads
+  everything.
+- **No sync point and notes already in the vault** (record lost): files that
+  match the repo exactly count as synced. Every file that differs is reported
+  as a conflict, and neither side is changed.
+- Considered and rejected: a pointer per device on GitHub (clutters the branch
+  list and needs device names), and a shared record file in the repo (wrong with
+  more than one device).
+
 ## Open questions
 
-- Where the base is stored
 - Which files count as text (and can be merged), and how binary files are handled
 - What Push does when the repo has moved on since the last Pull
 - Which branch to sync, and whether it's always the default branch
