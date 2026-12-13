@@ -28,9 +28,19 @@ remapped or prefixed.
   recommended default, assumed because it wasn't answered. Revisit if needed.)*
 - The user can list more paths to ignore in the settings.
 
+### 2. Sign-in is a pasted personal access token
+
+The user creates a fine-grained personal access token on GitHub, limited to the
+one repo with read/write access to its contents, and pastes it into the plugin's
+settings.
+
+- It's stored in the plugin's data on the device, which is plain text. The
+  settings screen warns about this.
+- There's no server or OAuth app, so it works the same way on mobile (v2).
+- A "Sign in with GitHub" button (device flow) could come later.
+
 ## Open questions
 
-- How the user signs in to GitHub
 - Where the base is stored
 - Which files count as text (and can be merged), and how binary files are handled
 - What Push does when the repo has moved on since the last Pull
